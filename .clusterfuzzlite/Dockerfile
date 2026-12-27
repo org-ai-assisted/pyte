@@ -16,28 +16,15 @@
 ##   https://github.com/google/oss-fuzz/tree/master/infra/base-images/base-builder-python
 ##   https://google.github.io/oss-fuzz/getting-started/new-project-guide/python-lang/
 ##
-## Digest resolved from the 'ubuntu-20-04' tag via
+## Digest resolved from the 'ubuntu-24-04' tag via
 ## the registry manifest API (verification step, not trust source):
-##   https://gcr.io/v2/oss-fuzz-base/base-builder-python/manifests/ubuntu-20-04
+##   https://gcr.io/v2/oss-fuzz-base/base-builder-python/manifests/ubuntu-24-04
 ##   (docker-content-digest header)
 ##
-## The ubuntu-20-04 tag matches clusterfuzzlite-run-fuzzers:v1's ABI
-## (glibc 2.31), so binaries built in the base-builder load in the run
-## container. :latest is Ubuntu 24.04 and does not match. Do not move to
-## ubuntu-24-04 without also forking CFLite to override its hardcoded run
-## image.
-##
-## Upstream tracking:
-##   https://github.com/google/clusterfuzzlite/issues/145 - asks
-##     for Ubuntu 20.04 -> 24.04 migration (open, June 2025; cites
-##     Python 3.8 being too old for modern projects).
-##   https://github.com/google/clusterfuzzlite/pull/146 - proposes
-##     flipping the build + run actions to :ubuntu-24-04-v1 tags
-##     (not merged; reviewer blocked on missing opt-in / backward-
-##     compat path for existing users).
-##
-## When that work lands, move the tag and digest together.
-FROM gcr.io/oss-fuzz-base/base-builder-python:ubuntu-20-04@sha256:1ac95f57d27cc13515d26919d24ae225ebb08016db8ecd190efa335fc3c1edf8
+## The ubuntu-24-04 tag matches the Ubuntu release of
+## clusterfuzzlite-run-fuzzers:v1, so binaries built in the base-builder load
+## in the run container. Move the tag only together with that image.
+FROM gcr.io/oss-fuzz-base/base-builder-python:ubuntu-24-04@sha256:1acf413501a9ade1fcce38e141845912d816a63c5397a2fa50b279c211ef5151
 
 ## The shared CFLite smoke-run guard lives in org-ai-assisted/dist-ai (the single
 ## source for our cross-repo test/fuzz assets), NOT this package. Clone it at
