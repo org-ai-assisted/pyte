@@ -9,8 +9,8 @@
 ## fuzz/fuzz_*.py harness into a libFuzzer-style runnable.
 ##
 ## Two jobs in one workflow, gated by event:
-##   - pr:    short per-fuzzer budget on PRs touching python/fuzz/.clusterfuzzlite.
-##   - batch: longer per-fuzzer budget on schedule + workflow_dispatch.
+##   - pr:    short total budget on PRs touching python/fuzz/.clusterfuzzlite.
+##   - batch: longer total budget on schedule + workflow_dispatch.
 ##
 ## Reference: https://google.github.io/clusterfuzzlite/running-clusterfuzzlite/github-actions/
 
@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       fuzz_seconds:
-        description: 'Per-fuzzer time budget in seconds (batch job)'
+        description: 'Total fuzzing time budget in seconds (batch job)'
         required: false
         default: '600'
   pull_request:
@@ -78,7 +78,7 @@ jobs:
         uses: google/clusterfuzzlite/actions/run_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1  # v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          ## Per-fuzzer time budget. Total ~ N_fuzzers x this.
+          ## Total time budget, split across all fuzzers.
           fuzz-seconds: 60
           mode: 'code-change'
           sanitizer: address
