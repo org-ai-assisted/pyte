@@ -16,16 +16,16 @@
 ##   https://github.com/google/oss-fuzz/tree/master/infra/base-images/base-builder-python
 ##   https://google.github.io/oss-fuzz/getting-started/new-project-guide/python-lang/
 ##
-## Digest sha256:52b32769... resolved from the 'latest' tag via
+## Digest resolved from the 'ubuntu-20-04' tag via
 ## the registry manifest API (verification step, not trust source):
-##   https://gcr.io/v2/oss-fuzz-base/base-builder-python/manifests/latest
+##   https://gcr.io/v2/oss-fuzz-base/base-builder-python/manifests/ubuntu-20-04
 ##   (docker-content-digest header)
 ##
-## :latest stays matched to clusterfuzzlite-run-fuzzers:v1's ABI
-## (Ubuntu 20.04 / glibc 2.31) - OSS-Fuzz keeps this guarantee so
-## binaries built in the base-builder land cleanly in the run
-## container. Do not pin to the ubuntu-24-04 tag without also
-## forking CFLite to override its hardcoded run image.
+## The ubuntu-20-04 tag matches clusterfuzzlite-run-fuzzers:v1's ABI
+## (glibc 2.31), so binaries built in the base-builder load in the run
+## container. :latest is Ubuntu 24.04 and does not match. Do not move to
+## ubuntu-24-04 without also forking CFLite to override its hardcoded run
+## image.
 ##
 ## Upstream tracking:
 ##   https://github.com/google/clusterfuzzlite/issues/145 - asks
@@ -36,10 +36,8 @@
 ##     (not merged; reviewer blocked on missing opt-in / backward-
 ##     compat path for existing users).
 ##
-## When that work lands and OSS-Fuzz republishes :latest pointing
-## at the new ABI, this pin can be refreshed in a single digest
-## swap.
-FROM gcr.io/oss-fuzz-base/base-builder-python@sha256:9dd557a4ba0e0cdfbeabc0bb115c98896f2dab68c3e8f301abf169469b8b5ef5
+## When that work lands, move the tag and digest together.
+FROM gcr.io/oss-fuzz-base/base-builder-python:ubuntu-20-04@sha256:1ac95f57d27cc13515d26919d24ae225ebb08016db8ecd190efa335fc3c1edf8
 
 ## The shared CFLite smoke-run guard lives in org-ai-assisted/dist-ai (the single
 ## source for our cross-repo test/fuzz assets), NOT this package. Clone it at
