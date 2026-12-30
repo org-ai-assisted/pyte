@@ -87,12 +87,12 @@ jobs:
       - name: Checkout dist-ai (shared CI helper binaries)
         if: always()
         ## Needed for usr/bin/step-summary-emit. pyte does not
-        ## vendor a copy; checkout @master keeps the org's single
+        ## vendor a copy; checkout @ai keeps the org's single
         ## source of truth.
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: org-ai-assisted/dist-ai
-          ref: master
+          ref: ai
           path: .github/dist-ai
           persist-credentials: false
 
@@ -159,7 +159,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           repository: org-ai-assisted/dist-ai
-          ref: master
+          ref: ai
           path: .github/dist-ai
           persist-credentials: false
 

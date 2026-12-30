@@ -29,8 +29,8 @@ FROM gcr.io/oss-fuzz-base/base-builder-python:ubuntu-24-04@sha256:1acf413501a9ad
 ## The shared CFLite smoke-run guard lives in org-ai-assisted/dist-ai (the single
 ## source for our cross-repo test/fuzz assets), NOT this package. Clone it at
 ## build time; build.sh sources $SRC/dist-ai/usr/share/clusterfuzzlite-lib/
-## smoke-run.bash. dist-ai is public; @master per the org's branch-tracking model.
-RUN git clone --depth 1 --branch master \
+## smoke-run.bash. dist-ai is public; @ai per the org's branch-tracking model.
+RUN git clone --depth 1 --branch ai \
       https://github.com/org-ai-assisted/dist-ai "$SRC/dist-ai"
 
 COPY . $SRC/pyte
